@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to schedule production without an ERP | On Monday</title>
+<meta name="description" content="A practical way for a made-to-order manufacturer to build a shared production schedule in priority order, without buying an ERP.">
+<link rel="canonical" href="https://onmonday.net/articles/schedule-production-without-an-erp/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="On Monday">
+<meta property="og:title" content="How to schedule production without an ERP | On Monday">
+<meta property="og:description" content="A practical way for a made-to-order manufacturer to build a shared production schedule in priority order, without buying an ERP.">
+<meta property="og:url" content="https://onmonday.net/articles/schedule-production-without-an-erp/">
+<meta property="og:image" content="https://onmonday.net/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=3eb45513">
+<script src="/assets/js/site.js?v=841acaf7"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to schedule production without an ERP", "description": "A practical way for a made-to-order manufacturer to build a shared production schedule in priority order, without buying an ERP.", "datePublished": "2026-12-11", "author": {"@type": "Person", "name": "Mike Basa"}, "publisher": {"@type": "Organization", "name": "On Monday", "logo": {"@type": "ImageObject", "url": "https://onmonday.net/og.png"}}, "mainEntityOfPage": "https://onmonday.net/articles/schedule-production-without-an-erp/", "image": "https://onmonday.net/og.png"}</script>
+</head>
+<body>
+<style>
+.om-hd .om-hd-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px!important;padding-bottom:22px!important}
+.om-hd .om-logo{display:inline-flex!important;align-items:center;color:var(--om-ink)!important}
+.om-hd .om-logo-svg{height:24px}
+.om-hd nav{display:flex;align-items:center;gap:30px}
+.om-hd nav a{flex:none;position:relative;font-size:15px!important;color:var(--om-mute)!important;transition:color .2s;white-space:nowrap}
+.om-hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--om-copper);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+.om-hd nav a:hover{color:var(--om-ink)!important}
+.om-hd nav a:hover::after{transform:scaleX(1)}
+@media (max-width:880px){
+.om-hd .om-hd-row{flex-wrap:wrap;row-gap:16px}
+.om-hd nav{order:3;width:100%;gap:22px;overflow-x:auto;padding-bottom:6px!important;scrollbar-width:none}
+.om-hd nav::-webkit-scrollbar{display:none}
+.om-hd .om-btn{min-height:42px;padding:0 18px!important;font-size:14px!important}
+.om-hd .om-logo-svg{height:20px}
+}
+</style>
+<header class="om om-hd" id="om-top">
+  <div class="om-in om-hd-row">
+    <a class="om-logo" href="/" aria-label="On Monday, home"><svg class="om-logo-svg" viewBox="0 0 192 26" aria-hidden="true"><circle cx="14" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="26" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="1.3"/><g transform="translate(58.00,21.06) scale(0.21493) translate(-0.00,-1.50)"><path d="M36.6,1.5 Q25.8,1.5 18.3,-3.2 Q10.8,-8 6.9,-16.4 Q3,-24.9 3,-36 Q3,-47.1 6.9,-55.5 Q10.8,-64 18.3,-68.8 Q25.8,-73.5 36.6,-73.5 Q47.4,-73.5 54.9,-68.8 Q62.4,-64 66.3,-55.5 Q70.2,-47.1 70.2,-36 Q70.2,-24.9 66.3,-16.4 Q62.4,-8 54.9,-3.2 Q47.4,1.5 36.6,1.5 Z M36.6,-7 Q44.7,-7 50,-10.6 Q55.4,-14.3 58.1,-20.8 Q60.8,-27.4 60.8,-36 Q60.8,-44.7 58.1,-51.2 Q55.4,-57.7 50,-61.3 Q44.7,-65 36.6,-65 Q28.6,-65 23.2,-61.4 Q17.9,-57.8 15.2,-51.2 Q12.5,-44.7 12.4,-36 Q12.4,-27.4 15.1,-20.9 Q17.8,-14.4 23.2,-10.7 Q28.6,-7 36.6,-7 Z M85.2, 0 L85.2,-72 L94.2,-72 L131.8,-15.8 L131.8,-72 L140.8,-72 L140.8, 0 L131.8, 0 L94.2,-56.3 L94.2, 0 L85.2, 0 Z M195.8, 0 L195.8,-72 L203.8,-72 L231.1,-14.7 L258.1,-72 L266.3,-72 L266.3,-0.1 L257.8,-0.1 L257.8,-52.5 L233.4, 0 L228.7, 0 L204.2,-52.5 L204.2, 0 L195.8, 0 Z M310.9,1.5 Q300.1,1.5 292.6,-3.2 Q285.1,-8 281.2,-16.4 Q277.3,-24.9 277.3,-36 Q277.3,-47.1 281.2,-55.5 Q285.1,-64 292.6,-68.8 Q300.1,-73.5 310.9,-73.5 Q321.7,-73.5 329.2,-68.8 Q336.7,-64 340.6,-55.5 Q344.5,-47.1 344.5,-36 Q344.5,-24.9 340.6,-16.4 Q336.7,-8 329.2,-3.2 Q321.7,1.5 310.9,1.5 Z M310.9,-7 Q318.9,-7 324.3,-10.6 Q329.7,-14.3 332.4,-20.8 Q335.1,-27.4 335.1,-36 Q335.1,-44.7 332.4,-51.2 Q329.7,-57.7 324.3,-61.3 Q318.9,-65 310.9,-65 Q302.8,-65 297.5,-61.4 Q292.2,-57.8 289.5,-51.2 Q286.8,-44.7 286.8,-36 Q286.7,-27.4 289.4,-20.9 Q292.1,-14.4 297.5,-10.7 Q302.8,-7 310.9,-7 Z M359.5, 0 L359.5,-72 L368.5,-72 L406.1,-15.8 L406.1,-72 L415.1,-72 L415.1, 0 L406.1, 0 L368.5,-56.3 L368.5, 0 L359.5, 0 Z M430.1, 0 L430.1,-72 L452.2,-72 Q453.3,-72 456.1,-72 Q458.8,-71.9 461.3,-71.5 Q469.7,-70.5 475.3,-65.5 Q480.9,-60.5 483.8,-52.8 Q486.6,-45.2 486.6,-36 Q486.6,-26.8 483.8,-19.1 Q480.9,-11.5 475.3,-6.5 Q469.7,-1.6 461.3,-0.5 Q458.8,-0.2 456.1,-0.1 Q453.3, 0 452.2, 0 L430.1, 0 Z M439.2,-8.5 L452.2,-8.5 Q454.1,-8.5 456.5,-8.6 Q458.8,-8.8 460.6,-9.1 Q466.5,-10.2 470.1,-14 Q473.8,-17.8 475.5,-23.6 Q477.2,-29.3 477.2,-36 Q477.2,-42.8 475.5,-48.5 Q473.8,-54.3 470.1,-58.1 Q466.4,-61.9 460.6,-63 Q458.8,-63.3 456.4,-63.4 Q454.1,-63.5 452.2,-63.5 L439.2,-63.5 L439.2,-8.5 Z M496.6, 0 L520.7,-72 L533.1,-72 L557.2, 0 L548, 0 L525.4,-66.8 L528.2,-66.8 L505.9, 0 L496.6, 0 Z M508.2,-16.8 L508.2,-25.2 L545.6,-25.2 L545.6,-16.8 L508.2,-16.8 Z M589.5, 0 L589.5,-29.9 L565.2,-72 L575.6,-72 L594,-40.2 L612.3,-72 L622.7,-72 L598.5,-29.9 L598.5, 0 L589.5, 0 Z" fill="currentColor"/></g></svg></a>
+    <nav aria-label="Sections">
+      <a href="/#om-how" data-om-go="om-how">What changes</a>
+      <a href="/#om-work" data-om-go="om-work">Clients</a>
+      <a href="/#om-packages" data-om-go="om-packages">Prices</a>
+      <a href="/#om-about" data-om-go="om-about">About</a>
+      <a href="/#om-faq" data-om-go="om-faq">FAQ</a>
+      <a href="/articles/">Articles</a>
+    </nav>
+    <a class="om-btn om-dark" href="/#om-book" data-om-go="om-book" data-book>Book a call</a>
+  </div>
+</header>
+
+<main>
+<article class="om om-ap"><div class="om-in om-band om-ap-in">
+<header class="om-ap-head"><p class="om-crumb"><a href="/">On Monday</a> / <a href="/articles/">Articles</a></p>
+<h1>How to schedule production without an ERP</h1><p class="om-ap-meta">By Mike Basa, 11 December 2026. 7 minute read.</p></header>
+<div class="om-ap-body"><p class="om-a-lead">Most made-to-order shops do not need an ERP to schedule production well. They need one list of work in priority order that the office and the shop floor both trust, and a simple way to keep it up to date when a customer asks for a rush.</p>
+
+<p>If your schedule lives in a spreadsheet or on a whiteboard, you are in good company. A 2025 market report from IoT Analytics found that more than half of plants still run the shop floor on pen and paper or spreadsheets. The problem is rarely the spreadsheet itself. It is that only one or two people can update it, the floor cannot see it, and every rush job means rearranging it by hand.</p>
+
+<p>This article sets out how to build a schedule that answers the questions your team asks every day, and when a full ERP really is the better choice.</p>
+
+<h2>Start with the questions the schedule has to answer</h2>
+
+<p>A good schedule for a made-to-order shop answers five questions without anyone having to ask around:</p>
+<ul>
+  <li>What should each area of the shop work on next?</li>
+  <li>When is each job due, and is it on track?</li>
+  <li>What is each job waiting for, such as material, artwork approval or a customer sign-off?</li>
+  <li>Who is working on what today?</li>
+  <li>Is next week already full before we promise another delivery date?</li>
+</ul>
+<p>If your current schedule cannot answer one of these, that is where to start. Everything below is a way of answering them in one place.</p>
+
+<h2>1. Keep one list of every open job</h2>
+
+<p>The schedule can only be as good as the list it is built from. Every accepted quote should become a job in one list, with the customer, the product, the due date and the drawings or artwork attached. When jobs live partly in an inbox, partly in a spreadsheet and partly in someone's notebook, the schedule is out of date before it is printed.</p>
+
+<p>The simplest rule is that nothing goes on the shop floor unless it is in the list. That one habit removes most of the "I didn't know about that job" surprises.</p>
+
+<h2>2. Use the stages your shop already works in</h2>
+
+<p>Break each job into the stages your team already talks about, for example cutting, welding, finishing, assembly, packing and installation. Four to seven stages is usually enough. More detail than that tends to be ignored, because nobody on the floor has time to update twenty steps per job.</p>
+
+<p>Each stage needs only three states: not started, in progress and done. That is enough for the office to see where a job is without walking the floor.</p>
+
+<h2>3. Set priority by due date, and record every rush</h2>
+
+<p>Sort the list by due date by default, so the order of work follows the promises you have made. When a customer asks for a rush, move the job up manually and record who changed it and why. This keeps the flexibility your customers expect, while making it visible which other jobs moved back as a result.</p>
+
+<p>Owners often describe this as the moment the spreadsheet breaks: one rush gets squeezed in, three other jobs slip, and nobody notices until those customers call. A shared list that shows what moved makes that conversation happen before the delivery date, not after it.</p>
+
+<h2>4. Give the shop floor a short list, not a system</h2>
+
+<p>The people on the floor want to know what to work on next. A screen in each area, or a view on a phone, showing that area's jobs in priority order is usually all they need. When they start or finish a stage, they mark it with one tap or a short message.</p>
+
+<p>Resist the temptation to collect detailed time tracking from day one. It adds work for the people with the least time, and the schedule is useful long before you have exact hours per stage.</p>
+
+<h2>5. Check capacity once a week</h2>
+
+<p>You do not need machine-by-machine planning to avoid overbooking. Estimate the hours each job needs per stage, add them up per week, and compare them with the hours your team has available. A simple weekly view of booked hours against available hours tells you when a week is full, before sales promises another date in it.</p>
+
+<p>The estimates will be rough at first. That is fine. They improve as you compare them with how long jobs actually take.</p>
+
+<h2>6. Connect the schedule to customer updates and invoicing</h2>
+
+<p>Once the schedule is the place where status lives, it can do more than tell the floor what to make. When a job moves to "ready to ship" or "installed", the customer can receive an update automatically, and the invoice can be created in Xero or QuickBooks without waiting for someone to notice the job is finished. This is where most of the time saved actually comes from.</p>
+
+<h2>When you really do need an ERP</h2>
+
+<p>A shared schedule is not a replacement for everything an ERP does. If you need material requirements planning across multi-level bills of materials, detailed job costing, lot traceability or inventory valuation for your accountant, a dedicated manufacturing ERP is the better choice. Many shops run both: the ERP for costing and inventory, and a simpler shared schedule for the day-to-day order of work.</p>
+
+<p>If you are not sure which side of that line you are on, list the five questions above and the reports your accountant needs. If the reports are the hard part, look at an ERP. If the questions are the hard part, a shared schedule will help more, sooner.</p>
+
+<h2>How we set this up</h2>
+
+<p>We build this kind of schedule on monday.com for made-to-order manufacturers. Every accepted quote becomes a job, each area of the shop sees its own list in priority order, and status changes trigger customer updates and invoices in Xero or QuickBooks. If you already run an ERP, the schedule sits next to it rather than replacing it.</p>
+
+<p>Every project starts with a one-week Systems Review, where we map how an order moves through your shop today and show you what the schedule would look like with your own jobs.</p>
+
+<aside class="om-a-sources">
+  <h3>Sources</h3>
+  <ul>
+    <li><a href="https://iot-analytics.com/mes-vendors-replace-pen-paper-spreadsheets/" rel="noopener">IoT Analytics, MES market report 2025 to 2031 (December 2025)</a></li>
+  </ul>
+</aside>
+</div><div class="om-card om-ap-cta om-noprint"><p>Want to see how this would work in your shop? Book a free 30-minute call with Mike. We go through how an order moves through your business today and tell you whether a Systems Review makes sense.</p><div><a class="om-btn om-dark" href="/#om-book" data-om-go="om-book" data-book>Book a free 30-minute call</a><a class="om-btn om-ghost" href="/systems-review/">About the Systems Review</a></div></div></div></article>
+</main>
+<style>
+.om-ft .om-ft-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding-top:40px!important;padding-bottom:40px!important}
+.om-ft .om-ft-b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.om-ft .om-logo{display:inline-flex;align-items:center;color:var(--om-ink)}
+.om-ft .om-ft-b p{font-size:14.5px!important}
+.om-ft .om-ft-m{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:14px;color:var(--om-mute)}
+.om-ft .om-ft-m a:hover{color:var(--om-copper)!important}
+</style>
+<footer class="om om-ft" id="om-footer">
+  <div class="om-in om-ft-in">
+    <div class="om-ft-b">
+      <a class="om-logo" href="/" aria-label="On Monday, home"><svg class="om-logo-svg" viewBox="0 0 192 26" aria-hidden="true"><circle cx="14" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="26" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="1.3"/><g transform="translate(58.00,21.06) scale(0.21493) translate(-0.00,-1.50)"><path d="M36.6,1.5 Q25.8,1.5 18.3,-3.2 Q10.8,-8 6.9,-16.4 Q3,-24.9 3,-36 Q3,-47.1 6.9,-55.5 Q10.8,-64 18.3,-68.8 Q25.8,-73.5 36.6,-73.5 Q47.4,-73.5 54.9,-68.8 Q62.4,-64 66.3,-55.5 Q70.2,-47.1 70.2,-36 Q70.2,-24.9 66.3,-16.4 Q62.4,-8 54.9,-3.2 Q47.4,1.5 36.6,1.5 Z M36.6,-7 Q44.7,-7 50,-10.6 Q55.4,-14.3 58.1,-20.8 Q60.8,-27.4 60.8,-36 Q60.8,-44.7 58.1,-51.2 Q55.4,-57.7 50,-61.3 Q44.7,-65 36.6,-65 Q28.6,-65 23.2,-61.4 Q17.9,-57.8 15.2,-51.2 Q12.5,-44.7 12.4,-36 Q12.4,-27.4 15.1,-20.9 Q17.8,-14.4 23.2,-10.7 Q28.6,-7 36.6,-7 Z M85.2, 0 L85.2,-72 L94.2,-72 L131.8,-15.8 L131.8,-72 L140.8,-72 L140.8, 0 L131.8, 0 L94.2,-56.3 L94.2, 0 L85.2, 0 Z M195.8, 0 L195.8,-72 L203.8,-72 L231.1,-14.7 L258.1,-72 L266.3,-72 L266.3,-0.1 L257.8,-0.1 L257.8,-52.5 L233.4, 0 L228.7, 0 L204.2,-52.5 L204.2, 0 L195.8, 0 Z M310.9,1.5 Q300.1,1.5 292.6,-3.2 Q285.1,-8 281.2,-16.4 Q277.3,-24.9 277.3,-36 Q277.3,-47.1 281.2,-55.5 Q285.1,-64 292.6,-68.8 Q300.1,-73.5 310.9,-73.5 Q321.7,-73.5 329.2,-68.8 Q336.7,-64 340.6,-55.5 Q344.5,-47.1 344.5,-36 Q344.5,-24.9 340.6,-16.4 Q336.7,-8 329.2,-3.2 Q321.7,1.5 310.9,1.5 Z M310.9,-7 Q318.9,-7 324.3,-10.6 Q329.7,-14.3 332.4,-20.8 Q335.1,-27.4 335.1,-36 Q335.1,-44.7 332.4,-51.2 Q329.7,-57.7 324.3,-61.3 Q318.9,-65 310.9,-65 Q302.8,-65 297.5,-61.4 Q292.2,-57.8 289.5,-51.2 Q286.8,-44.7 286.8,-36 Q286.7,-27.4 289.4,-20.9 Q292.1,-14.4 297.5,-10.7 Q302.8,-7 310.9,-7 Z M359.5, 0 L359.5,-72 L368.5,-72 L406.1,-15.8 L406.1,-72 L415.1,-72 L415.1, 0 L406.1, 0 L368.5,-56.3 L368.5, 0 L359.5, 0 Z M430.1, 0 L430.1,-72 L452.2,-72 Q453.3,-72 456.1,-72 Q458.8,-71.9 461.3,-71.5 Q469.7,-70.5 475.3,-65.5 Q480.9,-60.5 483.8,-52.8 Q486.6,-45.2 486.6,-36 Q486.6,-26.8 483.8,-19.1 Q480.9,-11.5 475.3,-6.5 Q469.7,-1.6 461.3,-0.5 Q458.8,-0.2 456.1,-0.1 Q453.3, 0 452.2, 0 L430.1, 0 Z M439.2,-8.5 L452.2,-8.5 Q454.1,-8.5 456.5,-8.6 Q458.8,-8.8 460.6,-9.1 Q466.5,-10.2 470.1,-14 Q473.8,-17.8 475.5,-23.6 Q477.2,-29.3 477.2,-36 Q477.2,-42.8 475.5,-48.5 Q473.8,-54.3 470.1,-58.1 Q466.4,-61.9 460.6,-63 Q458.8,-63.3 456.4,-63.4 Q454.1,-63.5 452.2,-63.5 L439.2,-63.5 L439.2,-8.5 Z M496.6, 0 L520.7,-72 L533.1,-72 L557.2, 0 L548, 0 L525.4,-66.8 L528.2,-66.8 L505.9, 0 L496.6, 0 Z M508.2,-16.8 L508.2,-25.2 L545.6,-25.2 L545.6,-16.8 L508.2,-16.8 Z M589.5, 0 L589.5,-29.9 L565.2,-72 L575.6,-72 L594,-40.2 L612.3,-72 L622.7,-72 L598.5,-29.9 L598.5, 0 L589.5, 0 Z" fill="currentColor"/></g></svg></a>
+      <p>Order-to-delivery systems for made-to-order manufacturers</p>
+    </div>
+    <div class="om-ft-m">
+      <span class="om-chip om-ph">[email to add]</span>
+      <span class="om-chip om-ph">[LinkedIn to add]</span>
+      <span class="om-chip om-ph">[Upwork link]</span>
+      <span class="om-chip om-ph">[monday.com partner link]</span>
+      <a href="/systems-review/">Systems Review</a>
+      <a href="/articles/">Articles</a>
+      <span>© On Monday</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

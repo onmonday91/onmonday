@@ -1,0 +1,87 @@
+<!-- On Monday 07 Prices. Prices are research-based proposals to confirm before launch. Carrd: Embed, Type Code, Style Inline. -->
+<style>
+.om-pk .om-pk-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.om-pk .om-pk-c{position:relative;display:flex;flex-direction:column;gap:18px;padding:clamp(24px,3vw,36px)!important;overflow:hidden;transition:translate .35s ease,box-shadow .35s ease,border-color .35s ease,opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.om-pk .om-pk-c:hover{translate:0 -3px;box-shadow:0 28px 50px -36px rgba(60,35,20,.45);border-color:#e6cdbb!important}
+.om-pk .om-pk-w{grid-column:1/-1}
+.om-pk .om-pk-f{border-color:#efc7b0!important;background:radial-gradient(120% 90% at 100% 0%,var(--om-peach2),var(--om-card) 60%)!important}
+.om-pk .om-pk-f::before,.om-pk .om-pk-f::after{content:"";position:absolute;right:-70px;top:-90px;width:230px;height:230px;border-radius:50%;border:1px solid rgba(208,104,63,.28);pointer-events:none}
+.om-pk .om-pk-f::before{right:40px}
+.om-pk .om-pk-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.om-pk .om-pk-i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--om-bg);border:1px solid var(--om-line);color:var(--om-copper);margin-right:4px!important}
+.om-pk .om-pk-i svg{width:20px;height:20px}
+.om-pk .om-pk-c h3{font-size:clamp(24px,2.4vw,30px)!important;font-weight:400!important;letter-spacing:-.02em!important}
+.om-pk .om-price{display:flex;align-items:baseline;gap:10px;font-size:clamp(40px,4.4vw,56px);font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--om-ink)}
+.om-pk .om-price span{font-size:15px;letter-spacing:0;color:var(--om-mute)}
+.om-pk .om-pk-c .om-btn{align-self:flex-start;margin-top:auto}
+.om-pk .om-pk-t{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.om-pk .om-price small{font-size:15px;letter-spacing:0;color:var(--om-mute);margin-right:-4px}
+.om-pk .om-fine{font-size:14.5px!important;color:var(--om-soft)!important;margin-top:auto!important;padding-top:14px!important;border-top:1px solid var(--om-line)}
+.om-pk .om-add em{display:block;font-style:normal;font-size:14px;font-weight:500;color:var(--om-cink);margin-top:6px!important}
+.om-pk .om-pk-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:auto!important}
+.om-pk .om-pk-cta .om-btn{margin-top:0!important}
+.om-pk .om-pk-more{font-size:15px!important;color:var(--om-ink)!important;border-bottom:1px solid var(--om-copper)!important;padding-bottom:1px!important}
+.om-pk .om-pk-more:hover{color:var(--om-copper)!important}
+.om-pk .om-tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(28px,4vw,44px)!important;counter-reset:s}
+.om-pk .om-tl li{position:relative;display:grid;gap:4px;padding:20px 20px 0 0!important;border-top:1px solid var(--om-line)}
+.om-pk .om-tl li::before{content:"";position:absolute;left:0;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--om-card);border:1.5px solid var(--om-copper)}
+.om-pk .om-tl li:first-child::before{background:var(--om-copper)}
+.om-pk .om-tl b{font-size:16px!important}
+.om-pk .om-tl span{font-size:14px;color:var(--om-soft)}
+@media (max-width:700px){.om-pk .om-tl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+.om-pk .om-pk-note{margin-top:20px!important;font-size:14px!important;color:var(--om-soft)!important}
+.om-pk .om-pk-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.om-pk .om-pk-hd>div{display:flex;align-items:center;gap:14px}
+.om-pk .om-add{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.om-pk .om-add li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:16px 0!important;border-top:1px solid var(--om-line);color:var(--om-mute);font-size:16px;line-height:1.55}
+.om-pk .om-add svg{width:20px;height:20px;margin-top:2px;color:var(--om-copper)}
+.om-pk .om-run{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px 40px;align-items:center}
+.om-pk .om-run>div{display:grid;gap:12px}
+@keyframes om-drift{to{transform:translateX(46px)}}
+@media (max-width:820px){.om-pk .om-pk-g,.om-pk .om-add,.om-pk .om-run{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="om om-pk" id="om-packages">
+  <div class="om-in om-band">
+    <div class="om-hg">
+      <div class="om-pk-t"><h2 data-r>What it costs</h2><span class="om-sample" data-r>Proposed prices</span></div>
+      <p class="om-lead" data-r style="--d:.08s">Every project starts with a one-week Systems Review. You see the plan, a sample board and a fixed price for the build before you commit to anything else.</p>
+    </div>
+    <div class="om-pk-g">
+      <article class="om-card om-pk-c om-pk-f" data-r>
+        <div class="om-pk-top"><span class="om-pk-i"><svg class="om-ic" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 12l2-2 2 1.5 2.5-3"/></svg></span><span class="om-chip">1 week</span></div>
+        <h3>Systems Review</h3>
+        <div class="om-price">$1,500<span>fixed fee, £1,150 in the UK</span></div>
+        <p>We map how an order moves through your business, from enquiry to quote, order, production, delivery and invoice, and show you where time is lost. You receive a written plan and a sample monday.com board. The $1,500 fee is credited against the build if you go ahead, and you keep the plan and the sample board either way.</p>
+        <div class="om-pk-cta"><a class="om-btn om-dark" href="#om-book" data-om-go="om-book" data-book>Book a free 30-minute call</a><a class="om-pk-more" href="/systems-review/">See what the review includes</a></div>
+      </article>
+      <article class="om-card om-pk-c" data-r style="--d:.1s">
+        <div class="om-pk-top"><span class="om-pk-i"><svg class="om-ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m7.5 11 9-4M7.5 13l9 4"/></svg></span><span class="om-chip">4 to 6 weeks</span></div>
+        <h3>Order-to-Delivery System</h3>
+        <div class="om-price"><small>from</small>$9,500<span>£7,250 in the UK</span></div>
+        <p>We build your enquiries and quotes, orders, production, delivery or installation, and invoicing as one system on monday.com, connected to your email and to Xero or QuickBooks.</p>
+        <p class="om-fine">Most builds land between $9,500 and $16,000, depending on how many products, teams and connections you have. The exact price is fixed after the review.</p>
+      </article>
+      <article class="om-card om-pk-c om-pk-w" data-r>
+        <div class="om-pk-hd"><div><span class="om-pk-i"><svg class="om-ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><h3>Add-ons</h3></div><span class="om-chip">Fixed price for each, added during or after the build</span></div>
+        <ul class="om-add">
+          <li><svg class="om-ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span><b>AI order desk:</b> reads enquiries and purchase orders, logs them with all the details, flags missing information and drafts a reply for your team to check.<em>from $3,500</em></span></li>
+          <li><svg class="om-ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span><b>AI quote drafts:</b> prepares draft quotes from your price list for catalogue and configurable products.<em>from $4,000</em></span></li>
+          <li><svg class="om-ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span><b>AI production scheduler:</b> suggests a schedule from your capacity and due dates, and operators report when a job starts and finishes by message.<em>from $5,500</em></span></li>
+          <li><svg class="om-ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span><b>Shop system sync:</b> connects your existing ERP or job-shop system to monday.com, or moves you off it.<em>from $4,500</em></span></li>
+          <li><svg class="om-ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span><b>Invoices with payment links and e-signature.</b><em>from $2,000</em></span></li>
+        </ul>
+      </article>
+      <article class="om-card om-pk-c om-pk-w om-run" data-r>
+        <div><div class="om-pk-hd"><div><span class="om-pk-i"><svg class="om-ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span><h3>Run and Improve</h3></div></div><div class="om-price"><small>from</small>$750<span>a month, £575 in the UK</span></div></div>
+        <p>Support, fixes and small improvements once your system is live, with a reply within one working day. Larger plans are available if you want new features built each month.</p>
+      </article>
+    </div>
+    <p class="om-pk-note" data-r>Prices exclude monday.com licences and AI usage, which you pay to those providers directly.</p>
+    <ol class="om-tl" data-r aria-label="How a project runs">
+      <li><b>Free call</b><span>30 minutes with Mike</span></li>
+      <li><b>Systems Review</b><span>1 week, $1,500</span></li>
+      <li><b>Build</b><span>4 to 6 weeks, fixed price</span></li>
+      <li><b>Run and Improve</b><span>Monthly, if you want it</span></li>
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+<!-- On Monday 09 FAQ. Carrd: Embed, Type Code, Style Inline. -->
+<style>
+.om-fq .om-fq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.om-fq .om-fq-l{display:grid;gap:18px;position:sticky;top:24px}
+.om-fq details{border-top:1px solid #dcd3c6}
+.om-fq details:last-child{border-bottom:1px solid #dcd3c6}
+.om-fq summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:16px;align-items:center;padding:20px 0!important;cursor:pointer;font-size:17.5px;font-weight:500;color:var(--om-ink);line-height:1.4}
+.om-fq summary::-webkit-details-marker{display:none}
+.om-fq summary i{width:28px;height:28px;border-radius:50%;border:1px solid #d6cbbc;position:relative;transition:transform .3s ease,background .3s ease}
+.om-fq summary i::before,.om-fq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--om-copper);transform:translate(-50%,-50%)}
+.om-fq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s ease}
+.om-fq details[open] summary i{background:var(--om-card)}
+.om-fq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.om-fq summary:hover{color:var(--om-copper)}
+.om-fq details p{padding:0 44px 22px 0!important;font-size:16px!important;max-width:62ch}
+@media (max-width:860px){.om-fq .om-fq-g{grid-template-columns:minmax(0,1fr)}.om-fq .om-fq-l{position:static}.om-fq details p{padding-right:0!important}}
+</style>
+<section class="om om-fq" id="om-faq">
+  <div class="om-in om-band om-fq-g">
+    <div class="om-fq-l">
+      <h2 data-r>Questions owners ask us</h2>
+      <p class="om-lead" data-r style="--d:.08s">If your question is not here, ask it on the call. You will get a straight answer, including when monday.com is not the right tool.</p>
+    </div>
+    <div data-r style="--d:.1s">
+      <details open><summary>Do we have to replace our ERP?<i></i></summary><p>No. Most clients keep their ERP for what it does well, and we connect monday.com to it for quoting, scheduling, customer updates and invoicing. If you would rather move off it, we plan that move in the Systems Review.</p></details>
+      <details><summary>How much of our team's time will this take?<i></i></summary><p>During the review we speak with the people who handle quotes, production and invoicing, usually for about an hour each. During the build, one person on your side reviews progress with us once a week.</p></details>
+      <details><summary>Will the shop floor actually use it?<i></i></summary><p>We design the floor view as a short list of jobs in priority order, on a screen or a phone, so it takes less effort than the whiteboard it replaces. Each team is trained before go-live.</p></details>
+      <details><summary>Does it work with QuickBooks and Xero?<i></i></summary><p>Yes. Invoices are created in QuickBooks or Xero from the order details, and payments can be tracked back on the order. We test the connection with your real data before go-live.</p></details>
+      <details><summary>Is monday.com right for every manufacturer?<i></i></summary><p>No. If you need full material requirements planning or detailed job costing, a dedicated manufacturing ERP is the better choice, and we will tell you so in the review. monday.com works best for the order, scheduling and customer side of the business.</p></details>
+      <details><summary>What happens after go-live?<i></i></summary><p>You can run the system yourselves with the documentation we hand over, or keep us on Run and Improve for support, fixes and improvements each month.</p></details>
+    </div>
+  </div>
+</section>

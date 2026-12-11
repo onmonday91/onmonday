@@ -1,0 +1,63 @@
+<!--meta
+{"slug":"monday-com-alongside-jobboss","title":"Running monday.com alongside JobBOSS without double entry","description":"How a job shop can use monday.com next to JobBOSS: which system owns which information, ways to connect the two, and how to stop typing every job twice.","date":"2026-12-11","read":"8 minute read"}
+-->
+<p class="om-a-lead">Many job shops keep JobBOSS for estimating, job costing and inventory, and add monday.com so the office, sales and installers can see where each job stands. The trouble starts when the same job has to be typed into both. This article explains how to split the work between the two systems so that each piece of information is entered once.</p>
+
+<p>We see this setup often. One of our clients, a US point-of-purchase display manufacturer, tracks custom display jobs, artwork approvals and launch dates in monday.com next to its production ERP. The two systems each do their job well. The cost is in the gap between them.</p>
+
+<h2>Decide which system owns each piece of information</h2>
+
+<p>Double entry usually happens because nobody decided where each piece of information lives. The first step is to write down, field by field, which system is the owner. The owner is the only place that information is created or changed. The other system only receives a copy.</p>
+
+<p>A typical split looks like this:</p>
+
+<table>
+  <thead><tr><th>Information</th><th>Owner</th></tr></thead>
+  <tbody>
+    <tr><td>Job number, routing, materials and costing</td><td>JobBOSS</td></tr>
+    <tr><td>Production status from the shop floor</td><td>JobBOSS</td></tr>
+    <tr><td>Enquiries, quote follow-ups and sales notes</td><td>monday.com</td></tr>
+    <tr><td>Artwork approvals and customer sign-offs</td><td>monday.com</td></tr>
+    <tr><td>Delivery and installation scheduling</td><td>monday.com</td></tr>
+    <tr><td>Customer status updates</td><td>monday.com</td></tr>
+  </tbody>
+</table>
+
+<p>Your split may be different, and that is fine. What matters is that every row has exactly one owner and that the whole team knows which one it is.</p>
+
+<h2>Make the job number the key</h2>
+
+<p>Every connection between the two systems depends on one shared reference. In most shops that is the JobBOSS job number. Each item in monday.com carries the job number, and nothing is matched by customer name or description, because those are spelled differently in different places.</p>
+
+<p>It also helps to decide which system creates the job number first. If jobs start as enquiries in monday.com, the job number is added when the order is released into JobBOSS. If jobs start in JobBOSS, monday.com picks them up from there.</p>
+
+<h2>Three ways to connect the two</h2>
+
+<p>How you connect JobBOSS to monday.com depends on your version of JobBOSS, where it is hosted and what your IT setup allows. These are the three options we consider, from simplest to most involved.</p>
+
+<h3>1. A scheduled report export</h3>
+<p>JobBOSS produces a report of open jobs and their status on a schedule, for example every hour. An automation reads the file and updates the matching items in monday.com by job number. This works with most setups, needs no changes to JobBOSS itself, and is usually the quickest way to remove double entry for status updates.</p>
+
+<h3>2. A direct connection</h3>
+<p>Where your version and hosting allow it, an automation can read from JobBOSS directly and update monday.com as soon as something changes. This is faster and needs less maintenance once it runs, but it needs your IT provider involved and should be tested carefully, because it touches the system your shop depends on.</p>
+
+<h3>3. A structured hand-off as a first step</h3>
+<p>If neither option is possible yet, a single release form in monday.com can capture everything production needs, with the job number as a required field, so the information is typed once into a form rather than twice into two systems. It is not a full connection, but it removes errors while a better option is set up.</p>
+
+<h2>Copy only what people need to see</h2>
+
+<p>It is tempting to mirror everything from JobBOSS into monday.com. That creates a second database to keep in sync and makes every connection more fragile. Copy only the information the office, sales and installers actually use, usually the job number, customer, due date, current stage and ship or install date. Everything else stays in JobBOSS, where it belongs.</p>
+
+<h2>Test with real jobs before switching over</h2>
+
+<p>Run the connection next to your current process for a couple of weeks before anyone stops their old routine. Compare a sample of jobs in both systems each day and fix any differences at their source. A short daily list of jobs that do not match is the simplest way to catch problems early.</p>
+
+<p>Owners who have been through difficult ERP projects are right to be cautious here. Testing with real data, and keeping the old process running until the new one has proved itself, is what makes the change safe.</p>
+
+<h2>When moving off JobBOSS makes more sense</h2>
+
+<p>Sometimes the better answer is to retire the old system. If your team mainly uses JobBOSS for job tracking and scheduling rather than costing and inventory, and most people already keep their own spreadsheets next to it, moving that work fully into monday.com can be simpler than maintaining a connection. If you rely on JobBOSS for job costing, purchasing or inventory, keeping it and connecting it is usually the safer path.</p>
+
+<h2>How we approach it</h2>
+
+<p>In the Systems Review we map which information lives where today, check what your JobBOSS setup allows, and recommend one of the options above with a fixed price for the build. We test any connection with your real jobs before go-live, and the ownership of each field is written down so your team knows where to look.</p>
