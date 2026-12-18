@@ -933,3 +933,7 @@ body:has(.article) .site-header{border-bottom-color:var(--line)}
 .floor-card.glow-card::after{display:none}
 section:has(.about-grid),.page-head.ph-photo{overflow-x:clip}
 @media (max-width:900px){.case:first-child::after{display:none}}
+/* founder photo on the About page */
+.avatar-photo{width:112px;height:112px;object-fit:cover;padding:0;background:#e6edf5}
+/* clients without quotes: the case study link sits under the text */
+.client .client-link{margin-top:auto;padding-top:14px}
