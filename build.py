@@ -99,7 +99,7 @@ def home_articles():
     lis = ""
     for m in ms[:3]:
         tint, ico = ART_ICON.get(m["slug"], ("t-peach", "quote"))
-        lis += (f'<li><a class="art-card" href="/articles/{m["slug"]}/"><span class="tile tile-s {tint}" aria-hidden="true">{icon(ico)}</span>'
+        lis += (f'<li><a class="art-card" href="/articles/{m["slug"]}/">'
                 f'<b>{html.escape(m["title"])}</b><span class="art-meta">{m["read"]}</span></a></li>')
     return f'<ul class="art-row">{lis}</ul>'
 
@@ -111,9 +111,9 @@ org = {"@context": "https://schema.org", "@type": "ProfessionalService", "name":
        "logo": SITE + "/favicon.svg", "image": SITE + "/og.png",
        "description": "Automation and AI for made-to-order manufacturers: enquiry intake, AI quoting and estimating, production scheduling and shop-floor updates, built on monday.com.",
        "founder": {"@type": "Person", "name": "Mike Basa", "jobTitle": "Founder and systems architect", "sameAs": ["https://www.linkedin.com/in/mikebasa/", "https://www.upwork.com/freelancers/~01625ba73fd435293d"]},
-       "email": "mike@onmonday.net", "sameAs": ["https://www.linkedin.com/in/mikebasa/", "https://www.upwork.com/freelancers/~01625ba73fd435293d"]}
+       "email": "mike@onmonday.net", "address": {"@type": "PostalAddress", "addressLocality": "Cape Town", "addressCountry": "ZA"}, "sameAs": ["https://www.linkedin.com/in/mikebasa/", "https://www.upwork.com/freelancers/~01625ba73fd435293d"]}
 urls.append(page("", "On Monday | Automation and AI for made-to-order manufacturers",
-                 "We take the repetitive admin off made-to-order manufacturers with AI quoting and estimating, production scheduling and shop-floor updates, run in one system on monday.com.",
+                 "We take the repetitive admin off made-to-order manufacturers with AI quoting, production scheduling and shop-floor updates, in one system on monday.com.",
                  home, [org, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}]))
 
 # Pages
@@ -151,10 +151,25 @@ for p in sorted((SRC / "pages").glob("*.html")):
         if path == "system-audit/":
             ld.append({"@context": "https://schema.org", "@type": "Service", "name": "System Audit", "description": m["description"],
                        "provider": {"@type": "ProfessionalService", "name": "On Monday"},
-                       "offers": {"@type": "Offer", "price": "1500", "priceCurrency": "USD"}})
+                       "offers": {"@type": "Offer", "price": "390", "priceCurrency": "USD"}})
+    page_faq = [{"@type": "Question", "name": html.unescape(re.sub("<.*?>", "", q)), "acceptedAnswer": {"@type": "Answer", "text": html.unescape(re.sub("<.*?>", "", a))}}
+                for q, a in re.findall(r"<summary>(.*?)</summary><p>(.*?)</p>", body)]
+    if page_faq:
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": page_faq})
     urls.append(page(path, m["title"] + " | On Monday", m["description"], body, ld))
 
 # Articles
+ART_IMG = {
+    "does-ai-save-time-and-money": "A welder joining the bars of a metal gate panel in a workshop",
+    "monday-com-alongside-jobboss": "CNC machining centres in a bright machine shop",
+    "schedule-production-without-an-erp": "Two people moving panels between machines in a joinery workshop",
+}
+def art_banner(slug):
+    alt = ART_IMG.get(slug)
+    if not alt: return ""
+    b = f"/assets/img/art-{slug}"
+    return (f'<figure class="art-banner"><img src="{b}-1600.webp" srcset="{b}-800.webp 800w, {b}-1600.webp 1600w" '
+            f'sizes="(max-width: 1160px) 100vw, 1120px" width="1600" height="560" alt="{html.escape(alt)}" fetchpriority="high"></figure>')
 arts = []
 pending = []
 for p in sorted((SRC / "articles").glob("*.html")):
@@ -166,6 +181,7 @@ for p in sorted((SRC / "articles").glob("*.html")):
 <p class="crumb"><a href="/">On Monday</a> / <a href="/articles/">Articles</a></p>
 <h1 class="h1" style="margin-top:14px">{html.escape(m['title'])}</h1>
 <p class="meta">By Mike Basa, {nice}. {m['read']}.</p>
+{art_banner(m['slug'])}
 <div class="article-body">{icons_in(body)}</div>
 {{{{RELATED:{m['slug']}}}}}
 <div class="next no-print"><p>Want to see how this would work in your shop? Book a free 30-minute call with Mike. We go through how an order moves through your business today and tell you whether a System Audit makes sense.</p>
@@ -175,7 +191,7 @@ for p in sorted((SRC / "articles").glob("*.html")):
           {"@context": "https://schema.org", "@type": "Article", "headline": m["title"], "description": m["description"],
            "datePublished": m["date"], "author": {"@type": "Person", "name": "Mike Basa", "url": SITE + "/about/"},
            "publisher": {"@type": "Organization", "name": "On Monday", "logo": {"@type": "ImageObject", "url": SITE + "/og.png"}},
-           "mainEntityOfPage": f"{SITE}/articles/{m['slug']}/", "image": SITE + "/og.png"}]
+           "mainEntityOfPage": f"{SITE}/articles/{m['slug']}/", "image": SITE + (f"/assets/img/art-{m['slug']}-1600.webp" if m['slug'] in ART_IMG else "/og.png")}]
     pending.append((m, art, ld))
 
 arts.sort(key=lambda x: x[0]["date"], reverse=True)
@@ -183,7 +199,7 @@ def art_card(m, nice=None, desc=False):
     tint, ico = ART_ICON.get(m["slug"], ("t-peach", "quote"))
     d = f'<p>{html.escape(m["description"])}</p>' if desc else ""
     meta = f'{nice}. {m["read"]}' if nice else m["read"]
-    return (f'<li><a class="art-card" href="/articles/{m["slug"]}/"><span class="tile tile-s {tint}" aria-hidden="true">{icon(ico)}</span>'
+    return (f'<li><a class="art-card" href="/articles/{m["slug"]}/">'
             f'<b>{html.escape(m["title"])}</b>{d}<span class="art-meta">{meta}</span></a></li>')
 for m, art, ld in pending:
     rel = "".join(art_card(o) for o, _ in arts if o["slug"] != m["slug"])
@@ -192,7 +208,8 @@ for m, art, ld in pending:
 cards = "".join(art_card(m, nice, True) for m, nice in arts)
 listing = f"""<section class="page-head"><div class="wrap"><p class="crumb"><a href="/">On Monday</a> / Articles</p>
 <h1 class="h1">Articles for <span class="nw">made-to-order</span> manufacturers</h1>
-<p class="lead">Practical notes on quoting, scheduling, deliveries and invoicing in a small manufacturing business.</p></div></section>
+<p class="lead">Practical notes on quoting, scheduling, deliveries and invoicing in a small manufacturing business.</p>
+<figure class="art-banner"><img src="/assets/img/art-index-1400.webp" srcset="/assets/img/art-index-800.webp 800w, /assets/img/art-index-1400.webp 1400w" sizes="(max-width: 1160px) 100vw, 1120px" width="1400" height="490" alt="A laser cutter cutting a steel sheet" fetchpriority="high"></figure></div></section>
 <section class="section alt"><div class="wrap"><ul class="art-row list">{cards}</ul></div></section>"""
 urls.append(page("articles/", "Articles for made-to-order manufacturers | On Monday",
                  "Practical articles on quoting, scheduling, deliveries and invoicing for small made-to-order manufacturers.", listing,
